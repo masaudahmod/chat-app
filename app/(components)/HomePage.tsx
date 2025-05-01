@@ -81,6 +81,11 @@ export default function HomePage() {
           placeholder="Type a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && message.trim() !== "") {
+              sendMessage();
+            }
+          }}
         />
         <button
           onClick={sendMessage}
