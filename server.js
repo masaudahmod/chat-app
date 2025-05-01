@@ -17,7 +17,7 @@ app.prepare().then(() => {
     console.log("✅ New client connected:", socket.id);
 
     socket.on("message", (msg) => {
-      socket.broadcast.emit("message", msg); // send to others
+      socket.broadcast.emit("message", msg);
     });
 
     socket.on("disconnect", () => {
