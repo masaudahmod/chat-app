@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { v4 as uuidv4 } from "uuid";
 
@@ -13,6 +13,7 @@ interface Message {
 let socket: Socket;
 
 export default function HomePage() {
+  const inputRef = useRef<HTMLInputElement>(null); // ⬅️ ইনপুটের রেফারেন্স
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [userId] = useState<string>(uuidv4()); // unique sender id
@@ -30,6 +31,25 @@ export default function HomePage() {
     return () => {
       socket.disconnect();
     };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl + K
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+
+      // Spacebar (only when not typing in input/textarea)
+      if (e.key === " " && document.activeElement?.tagName !== "INPUT") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const sendMessage = () => {
@@ -55,9 +75,7 @@ export default function HomePage() {
           return (
             <div
               key={i}
-              className={`flex ${
-                isSelf ? "justify-end" : "justify-start"
-              }`}
+              className={`flex ${isSelf ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`rounded p-2 max-w-[75%] ${
@@ -67,7 +85,9 @@ export default function HomePage() {
                 }`}
               >
                 <p className="text-xs font-semibold mb-1">{msg.name}</p>
-                <p className="text-sm" onScroll={()=>window.scrollTo(0, 0)}>{msg.text}</p>
+                <p className="text-sm" onScroll={() => window.scrollTo(0, 0)}>
+                  {msg.text}
+                </p>
               </div>
             </div>
           );
@@ -76,6 +96,7 @@ export default function HomePage() {
 
       <div className="flex gap-2 sticky bottom-5">
         <input
+          ref={inputRef}
           type="text"
           className="px-4 py-2 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Type a message..."
