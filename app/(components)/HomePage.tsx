@@ -62,12 +62,12 @@ export default function HomePage() {
               <div
                 className={`rounded p-2 max-w-[75%] ${
                   isSelf
-                    ? "bg-blue-500 text-white text-right"
-                    : "bg-gray-200 text-black text-left"
+                    ? "bg-orange-500 text-white text-right"
+                    : "bg-slate-200 text-black text-left"
                 }`}
               >
                 <p className="text-xs font-semibold mb-1">{msg.name}</p>
-                <p>{msg.text}</p>
+                <p className="text-sm" onScroll={()=>window.scrollTo(0, 0)}>{msg.text}</p>
               </div>
             </div>
           );
@@ -77,7 +77,7 @@ export default function HomePage() {
       <div className="flex gap-2 sticky bottom-5">
         <input
           type="text"
-          className="border p-2 flex-1 rounded"
+          className="px-4 py-2 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Type a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
