@@ -8,18 +8,19 @@ interface Message {
   id: string;
   name: string;
   text: string;
+  time: string; // ⬅️ নতুন টাইম ফিল্ড
 }
 
 let socket: Socket;
 
 export default function HomePage() {
-  const inputRef = useRef<HTMLInputElement>(null); // ⬅️ ইনপুটের রেফারেন্স
+  const inputRef = useRef<HTMLInputElement>(null);
+  const lastMessageRef = useRef<HTMLDivElement | null>(null);
+
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
-  const [userId] = useState<string>(uuidv4()); // unique sender id
-  const [username] = useState<string>(
-    `User-${Math.floor(Math.random() * 1000)}`
-  );
+  const [userId] = useState<string>(uuidv4());
+  const [username] = useState<string>(`User-${Math.floor(Math.random() * 1000)}`);
 
   useEffect(() => {
     socket = io();
@@ -34,14 +35,16 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    lastMessageRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ctrl + K
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         inputRef.current?.focus();
       }
 
-      // Spacebar (only when not typing in input/textarea)
       if (e.key === " " && document.activeElement?.tagName !== "INPUT") {
         e.preventDefault();
         inputRef.current?.focus();
@@ -55,10 +58,18 @@ export default function HomePage() {
   const sendMessage = () => {
     if (!message.trim()) return;
 
+    const currentTime = new Date();
+    const formattedTime = currentTime.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+
     const newMsg: Message = {
       id: userId,
       name: username,
       text: message,
+      time: formattedTime, // ⬅️ টাইম যুক্ত করা
     };
 
     socket.emit("message", newMsg);
@@ -67,14 +78,17 @@ export default function HomePage() {
   };
 
   return (
-    <div className="p-4 max-w-md mx-auto min-h-screen flex flex-col">
-      <div className="flex-1 overflow-y-auto mb-4 space-y-2">
+    <div className="p-4 w-lg mx-auto flex flex-col">
+      <div className="flex-1 overflow-y-auto mb-4 space-y-2 bg-slate-800 rounded overflow-hidden">
         {messages.map((msg, i) => {
           const isSelf = msg.id === userId;
+          const isLast = i === messages.length - 1;
+
           return (
             <div
               key={i}
-              className={`flex ${isSelf ? "justify-end" : "justify-start"}`}
+              ref={isLast ? lastMessageRef : null}
+              className={`flex p-2 ${isSelf ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`rounded p-2 max-w-[75%] ${
@@ -84,8 +98,9 @@ export default function HomePage() {
                 }`}
               >
                 <p className="text-xs font-semibold mb-1">{msg.name}</p>
-                <p className="text-sm" onScroll={() => window.scrollTo(0, 0)}>
-                  {msg.text}
+                <p className="text-base break-words whitespace-pre-wrap">{msg.text}</p>
+                <p className="text-[10px] text-gray-300 mt-1">
+                  {msg.time}
                 </p>
               </div>
             </div>
@@ -93,11 +108,11 @@ export default function HomePage() {
         })}
       </div>
 
-      <div className="flex gap-2 sticky bottom-5">
+      <div className="flex gap-2 sticky bottom-5 bg-slate-800 p-2 rounded">
         <input
           ref={inputRef}
           type="text"
-          className="px-4 py-2 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-4 py-2 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-orange-500"
           placeholder="Type a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -109,7 +124,7 @@ export default function HomePage() {
         />
         <button
           onClick={sendMessage}
-          className="bg-blue-600 text-white px-4 py-2 rounded"
+          className="bg-orange-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-orange-700 transition-all duration-300 ease-in-out"
         >
           Send
         </button>
