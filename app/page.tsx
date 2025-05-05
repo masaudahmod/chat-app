@@ -1,8 +1,10 @@
+import { currentUser } from "@/services/auth.services";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
 
-
-export default function Home() {
+export default async function Home() {
+const Auth = currentUser();
+  console.log("Current user:", Auth);
   return (
     <>
       <header>
@@ -12,7 +14,9 @@ export default function Home() {
       </header>
       <nav className="flex justify-between items-center bg-slate-900 p-4 text-white">
         <h3>Your Chatting Room</h3>
-        <FaUser className="text-2xl text-slate-200 cursor-pointer" />
+        <Link href={"/sign-in"}>
+          <FaUser className="text-2xl text-slate-200 cursor-pointer" />
+        </Link>
       </nav>
       <div className="font-[family-name:var(--font-geist-sans)]">
         <div className="flex justify-center items-center mt-10">

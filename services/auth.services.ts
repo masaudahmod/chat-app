@@ -1,6 +1,8 @@
 import { auth } from "@/firebase.config";
+
 import {
   createUserWithEmailAndPassword,
+  getAuth,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 
@@ -12,4 +14,13 @@ const signIn = (email: string, password: string) => {
   return signInWithEmailAndPassword(auth, email, password);
 };
 
-export { signUp, signIn };
+const currentUser = () => {
+  const auth = getAuth();
+  const user = auth.currentUser;
+  if (user) {
+    console.log("Current user email:", user.email);
+  }
+  return user;
+};
+
+export { signUp, signIn, currentUser };

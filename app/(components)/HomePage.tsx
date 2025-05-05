@@ -13,14 +13,22 @@ interface Message {
 
 let socket: Socket;
 
-export default function HomePage() {
+interface HomePageProps {
+  userEmail: string;
+  userId: string;
+}
+
+
+export default function HomePage({ userEmail, userId }: HomePageProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const lastMessageRef = useRef<HTMLDivElement | null>(null);
 
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
-  const [userId] = useState<string>(uuidv4());
+  const [userIdv4] = useState<string>(uuidv4());
   const [username] = useState<string>(`User-${Math.floor(Math.random() * 1000)}`);
+
+  console.log('🚀 ~ file: page.tsx:37 ~ HomePage ' ,userId, userEmail)
 
   useEffect(() => {
     socket = io();
@@ -66,7 +74,7 @@ export default function HomePage() {
     });
 
     const newMsg: Message = {
-      id: userId,
+      id: userIdv4,
       name: username,
       text: message,
       time: formattedTime, // ⬅️ টাইম যুক্ত করা
@@ -81,7 +89,7 @@ export default function HomePage() {
     <div className="p-4 w-lg mx-auto flex flex-col">
       <div className="flex-1 overflow-y-auto mb-4 space-y-2 bg-slate-800 rounded overflow-hidden">
         {messages.map((msg, i) => {
-          const isSelf = msg.id === userId;
+          const isSelf = msg.id === userIdv4;
           const isLast = i === messages.length - 1;
 
           return (

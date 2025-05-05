@@ -1,6 +1,7 @@
 "use client";
 
 import { signIn } from "@/services/auth.services";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -59,9 +60,9 @@ const LoginPage = () => {
 
         <p className="text-sm text-gray-400 text-center">
           Don&apos;t have an account?{" "}
-          <a href="/signup" className="text-blue-400 hover:underline">
+          <Link href="/sign-up" className="text-blue-400 hover:underline">
             Sign up here
-          </a>
+          </Link>
         </p>
       </div>
     </div>
