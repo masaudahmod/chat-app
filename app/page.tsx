@@ -1,11 +1,11 @@
-import { currentUser } from "@/services/auth.services";
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
-import Banner from "./(components)/Banner";
 
-export default async function Home() {
-const Auth = currentUser();
-  console.log("Current user:", Auth);
+export default function Home() {
+  const { userEmail } = useAuth();
   return (
     <>
       <header>
@@ -15,6 +15,7 @@ const Auth = currentUser();
       </header>
       <nav className="flex justify-between items-center bg-slate-900 p-4 text-white">
         <h3>Your Chatting Room</h3>
+        <h2>{userEmail ? userEmail : "User not logged in"}</h2>
         <Link href={"/sign-in"}>
           <FaUser className="text-2xl text-slate-200 cursor-pointer" />
         </Link>
@@ -32,7 +33,6 @@ const Auth = currentUser();
         <HomePage />{" "}
       </main> */}
       </div>
-      <Banner />
     </>
   );
 }
