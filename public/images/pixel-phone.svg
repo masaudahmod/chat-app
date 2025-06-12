@@ -1,0 +1,32 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Phone Body -->
+  <rect x="125" y="50" width="150" height="300" rx="20" fill="#F1F3F4" />
+  <rect x="125" y="50" width="150" height="300" rx="20" stroke="#DADCE0" stroke-width="2" />
+  
+  <!-- Screen -->
+  <rect x="135" y="70" width="130" height="260" rx="10" fill="#4285F4" />
+  
+  <!-- Camera Module -->
+  <rect x="125" y="80" width="40" height="15" rx="7.5" fill="#202124" />
+  <circle cx="145" cy="87.5" r="5" fill="#5F6368" />
+  
+  <!-- Home Indicator -->
+  <rect x="175" y="340" width="50" height="5" rx="2.5" fill="#5F6368" />
+  
+  <!-- Volume Buttons -->
+  <rect x="120" y="120" width="5" height="20" rx="2.5" fill="#5F6368" />
+  <rect x="120" y="150" width="5" height="20" rx="2.5" fill="#5F6368" />
+  
+  <!-- Power Button -->
+  <rect x="120" y="190" width="5" height="30" rx="2.5" fill="#5F6368" />
+  
+  <!-- Screen Content -->
+  <circle cx="200" cy="150" r="40" fill="#EA4335" />
+  <rect x="160" y="210" width="80" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="160" y="230" width="80" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="160" y="250" width="40" height="10" rx="5" fill="#FFFFFF" />
+  
+  <!-- Google G Logo -->
+  <circle cx="200" cy="300" r="15" fill="#FFFFFF" />
+  <path d="M200 290 L210 300 L200 310 L190 300 Z" fill="#4285F4" />
+</svg>

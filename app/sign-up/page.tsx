@@ -68,7 +68,7 @@ const Page = () => {
         <p className="text-center text-sm text-gray-600">
           Already have an account?{" "}
           <Link
-            href="/sing-in"
+            href="/sign-in"
             className="text-blue-600 font-medium hover:underline"
           >
             SignIn

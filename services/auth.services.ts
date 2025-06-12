@@ -3,6 +3,7 @@ import { auth } from "@/firebase.config";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 
@@ -14,13 +15,15 @@ const signIn = (email: string, password: string) => {
   return signInWithEmailAndPassword(auth, email, password);
 };
 
-const currentUser = () => {
+// Improve currentUser function
+const currentUser = async () => {
   const auth = getAuth();
-  const user = auth.currentUser;
-  if (user) {
-    console.log("Current user email:", user.email);
-  }
-  return user;
+  return new Promise((resolve) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      unsubscribe();
+      resolve(user);
+    });
+  });
 };
 
 export { signUp, signIn, currentUser };

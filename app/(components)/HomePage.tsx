@@ -77,7 +77,7 @@ export default function HomePage({ userEmail, userId }: HomePageProps) {
       id: userIdv4,
       name: username,
       text: message,
-      time: formattedTime, // ⬅️ টাইম যুক্ত করা
+      time: formattedTime,
     };
 
     socket.emit("message", newMsg);
@@ -86,8 +86,8 @@ export default function HomePage({ userEmail, userId }: HomePageProps) {
   };
 
   return (
-    <div className="p-4 w-lg mx-auto flex flex-col">
-      <div className="flex-1 overflow-y-auto mb-4 space-y-2 bg-slate-800 rounded overflow-hidden">
+    <div className="w-lg mx-auto flex flex-col">
+      <div className="flex-1 overflow-y-auto mb-1 space-y-1 bg-slate-800 rounded overflow-hidden">
         {messages.map((msg, i) => {
           const isSelf = msg.id === userIdv4;
           const isLast = i === messages.length - 1;
@@ -96,7 +96,7 @@ export default function HomePage({ userEmail, userId }: HomePageProps) {
             <div
               key={i}
               ref={isLast ? lastMessageRef : null}
-              className={`flex p-2 ${isSelf ? "justify-end" : "justify-start"}`}
+              className={`flex ${isSelf ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`rounded p-2 max-w-[75%] ${
@@ -107,7 +107,7 @@ export default function HomePage({ userEmail, userId }: HomePageProps) {
               >
                 <p className="text-xs font-semibold mb-1">{msg.name}</p>
                 <p className="text-base break-words whitespace-pre-wrap">{msg.text}</p>
-                <p className="text-[10px] text-gray-300 mt-1">
+                <p className="text-[10px] text-gray-900 mt-1">
                   {msg.time}
                 </p>
               </div>
@@ -116,11 +116,11 @@ export default function HomePage({ userEmail, userId }: HomePageProps) {
         })}
       </div>
 
-      <div className="flex gap-2 sticky bottom-5 bg-slate-800 p-2 rounded">
+      <div className="flex gap-2 sticky bottom-0 bg-slate-100 p-2 rounded">
         <input
           ref={inputRef}
           type="text"
-          className="px-4 py-2 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="px-4 py-2 flex-1 rounded outline-none text-black"
           placeholder="Type a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}

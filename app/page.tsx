@@ -1,6 +1,7 @@
 import { currentUser } from "@/services/auth.services";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
+import Banner from "./(components)/Banner";
 
 export default async function Home() {
 const Auth = currentUser();
@@ -31,6 +32,7 @@ const Auth = currentUser();
         <HomePage />{" "}
       </main> */}
       </div>
+      <Banner />
     </>
   );
 }
